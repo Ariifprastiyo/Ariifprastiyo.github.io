@@ -425,9 +425,14 @@ const gal=document.getElementById('gal');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const step=d=>gal.scrollBy({left:d*(gal.querySelector('figure').offsetWidth+18),behavior:still?'auto':'smooth'});
 document.getElementById('gprev').addEventListener('click',()=>step(-1));
-document.getElementById('gnext').addEventListener('click',()=>step(1));
+document.getElementById('gnext').addEventListener('click',()=>next());
 gal.tabIndex=0;gal.setAttribute('aria-label','Certificate gallery');
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let paused=false;
+const next=()=>{if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8)gal.scrollTo({left:0,behavior:still?'auto':'smooth'});else step(1)};
+['mouseenter','focusin','touchstart'].forEach(ev=>gal.addEventListener(ev,()=>{paused=true},{passive:true}));
+['mouseleave','focusout','touchend'].forEach(ev=>gal.addEventListener(ev,()=>{paused=false},{passive:true}));
+if(!still)setInterval(()=>{if(!paused&&!document.hidden)next()},3000);
 
 const svg=document.getElementById('mapsvg');
 const st=[
