@@ -134,12 +134,12 @@ h1 i{color:var(--ac);font-style:normal}
 .gal.marq .track{animation:marq 60s linear infinite;will-change:transform}
 .gal.marq:hover .track,.gal.marq:focus-within .track{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
-.gal figure{flex:none;margin:0;width:min(78vw,300px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.gal figure{flex:none;margin:0;width:min(84vw,460px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .gal figure:hover{border-color:var(--ac);transform:translateY(-4px)}
-.gal figure.wide{width:min(86vw,430px)}
-.gal .pic{height:250px;display:grid;place-items:center;border-radius:14px;background:#fff;overflow:hidden}
-.gal .pic img{max-height:230px;width:auto}
-.gal .wide .pic img{max-height:250px;width:100%;object-fit:contain}
+.gal figure.wide{width:min(84vw,460px)}
+.gal .pic{aspect-ratio:1.36;border-radius:14px;overflow:hidden;background:var(--line)}
+.gal .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .pic img[src*="redis-deploy"]{object-fit:contain;background:#ff4438}
 .gal figcaption{margin-top:14px;font-size:14px;color:var(--mute);padding:0 4px}
 .gal figcaption b{display:block;color:var(--ink);font:600 17px "Space Grotesk",sans-serif}
 .gal figcaption a{color:var(--ac2);font-weight:600}
