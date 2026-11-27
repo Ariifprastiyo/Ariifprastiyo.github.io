@@ -330,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <figure class="wide"><div class="pic"><img src="img/cert-confluent-dsef.jpg" alt="Confluent Data Streaming Engineer Foundations certificate"></div><figcaption><b>Data Streaming Engineer Foundations</b>Confluent · May 2026</figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-redis-aso.jpg" alt="Redis Associate Software Operator certificate"></div><figcaption><b>Redis Associate Software Operator</b>Redis · Feb 2026</figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-redis-deploy.jpg" alt="Redis Deployment Engineer exam certificate"></div><figcaption><b>Redis Deployment Engineer</b>Redis · Mar 2026 · <a href="https://flockjay.com/certificate/au4afmykflf73w">Verify ↗</a></figcaption></figure>
-      <figure class="wide"><div class="pic"><img src="img/cert-clickhouse.jpg" alt="ClickHouse Certified Developer certificate"></div><figcaption><b>ClickHouse Certified Developer</b>ClickHouse · Jul 2025</figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-clickhouse.jpg" alt="ClickHouse Certified Developer certificate"></div><figcaption><b>ClickHouse Certified Developer</b>ClickHouse · Jul 2025 · <a href="https://www.credly.com/badges/0c36d68a-5c1e-4a26-8a19-410388618ddb">Verify ↗</a></figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-dataiku-dev.jpg" alt="Dataiku Developer certificate"></div><figcaption><b>Dataiku Developer</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/9acjg2sqmx6a">Verify ↗</a></figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-dataiku-core.jpg" alt="Dataiku Core Designer certificate"></div><figcaption><b>Core Designer Certificate</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/r8qgemhg7sek">Verify ↗</a></figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-dumbways.jpg" alt="DumbWays DevOps Bootcamp Batch 17 graduation certificate"></div><figcaption><b>DevOps Bootcamp · Batch #17</b>DumbWays Indonesia</figcaption></figure>
@@ -423,16 +423,25 @@ drawCerts();
 
 const gal=document.getElementById('gal');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const step=d=>gal.scrollBy({left:d*(gal.querySelector('figure').offsetWidth+18),behavior:still?'auto':'smooth'});
-document.getElementById('gprev').addEventListener('click',()=>step(-1));
-document.getElementById('gnext').addEventListener('click',()=>next());
+const orig=[...gal.children];
+orig.forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(x=>x.tabIndex=-1);gal.appendChild(c)});
+gal.style.scrollSnapType='none';
+const half=()=>gal.scrollWidth/2;
+let pos=0,paused=false,hold=0,last=0;
+const SPEED=28;
+const loop=t=>{const dt=last?Math.min(64,t-last):16;last=t;
+ if(!paused&&!document.hidden&&t>hold){pos+=SPEED*dt/1000;if(pos>=half())pos-=half();gal.scrollLeft=pos}
+ requestAnimationFrame(loop)};
+const sync=()=>{pos=gal.scrollLeft;if(pos>=half())pos-=half()};
+const step=d=>{hold=performance.now()+900;gal.scrollBy({left:d*(gal.querySelector('figure').offsetWidth+18),behavior:'smooth'});setTimeout(sync,850)};
+document.getElementById('gprev').addEventListener('click',()=>{if(gal.scrollLeft<20){gal.scrollLeft+=half();sync()}step(-1)});
+document.getElementById('gnext').addEventListener('click',()=>step(1));
 gal.tabIndex=0;gal.setAttribute('aria-label','Certificate gallery');
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-let paused=false;
-const next=()=>{if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8)gal.scrollTo({left:0,behavior:still?'auto':'smooth'});else step(1)};
-['mouseenter','focusin','touchstart'].forEach(ev=>gal.addEventListener(ev,()=>{paused=true},{passive:true}));
-['mouseleave','focusout','touchend'].forEach(ev=>gal.addEventListener(ev,()=>{paused=false},{passive:true}));
-if(!still)setInterval(()=>{if(!paused&&!document.hidden)next()},3000);
+['mouseenter','focusin','touchstart','pointerdown'].forEach(ev=>gal.addEventListener(ev,()=>{paused=true},{passive:true}));
+['mouseleave','focusout','touchend'].forEach(ev=>gal.addEventListener(ev,()=>{sync();paused=false},{passive:true}));
+gal.addEventListener('wheel',()=>{hold=performance.now()+1500;setTimeout(sync,1600)},{passive:true});
+if(!still)requestAnimationFrame(loop);
 
 const svg=document.getElementById('mapsvg');
 const st=[
