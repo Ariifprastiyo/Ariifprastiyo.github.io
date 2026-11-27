@@ -148,6 +148,7 @@ h1 i{color:var(--ac);font-style:normal}
 .cert .yr{font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2);min-width:5em;padding-top:3px}
 .cert h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
 .cert p{font-size:14px;color:var(--mute)}
+.cert p a{color:var(--ac2);font-weight:600}
 /* projects */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
 .tab{font:500 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -335,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <figure class="wide"><div class="pic"><img src="img/cert-clickhouse.jpg" alt="ClickHouse Certified Developer certificate"></div><figcaption><b>ClickHouse Certified Developer</b>ClickHouse · Jul 2025 · <a href="https://www.credly.com/badges/0c36d68a-5c1e-4a26-8a19-410388618ddb">Verify ↗</a></figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-dataiku-dev.jpg" alt="Dataiku Developer certificate"></div><figcaption><b>Dataiku Developer</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/9acjg2sqmx6a">Verify ↗</a></figcaption></figure>
       <figure class="wide"><div class="pic"><img src="img/cert-dataiku-core.jpg" alt="Dataiku Core Designer certificate"></div><figcaption><b>Core Designer Certificate</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/r8qgemhg7sek">Verify ↗</a></figcaption></figure>
-      <figure class="wide"><div class="pic"><img src="img/cert-dumbways.jpg" alt="DumbWays DevOps Bootcamp Batch 17 graduation certificate"></div><figcaption><b>DevOps Bootcamp · Batch #17</b>DumbWays Indonesia</figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-dumbways.jpg" alt="DumbWays DevOps Bootcamp Batch 17 graduation certificate"></div><figcaption><b>DevOps Bootcamp · Batch #17</b>DumbWays Indonesia · <a href="https://dumbways.id/certificate?u=62dfda17253d1c0037a0e84c">Verify ↗</a></figcaption></figure>
     </div>
     </div>
     <div class="certs reveal" id="certs"></div>
@@ -414,13 +415,14 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
 drawTabs();drawProjects();
 
 const certs=[
+ ['Badge','YugabyteDB Managed Basics · Practitioner','Yugabyte','https://www.credential.net/47a0242c-025c-402c-9970-acdb4740a585'],
  ['Course','Apache Kafka Administrator by Confluent','Confluent'],
  ['Course','ClickHouse Developer On-demand','ClickHouse'],
  ['Course','BigQuery to ClickHouse Workshop','ClickHouse'],
  ['Course','Operations and Performance Management Professional','Pure Storage'],
  ['Course','Belajar Dasar-Dasar DevOps','Dicoding Indonesia']
 ];
-const drawCerts=()=>{document.getElementById('certs').innerHTML=certs.map(c=>`<div class="cert"><span class="yr">${lang==='id'?'Kursus':'Course'}</span><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('')};
+const drawCerts=()=>{document.getElementById('certs').innerHTML=certs.map(c=>`<div class="cert"><span class="yr">${esc(c[0]==='Badge'?'Badge':'Course')}</span><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}${c[3]?` · <a href="${esc(c[3])}">Verify ↗</a>`:''}</p></div></div>`).join('')};
 drawCerts();
 
 const gal=document.getElementById('gal');
