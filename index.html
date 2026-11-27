@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arif Prastiyo</title>
+<meta name="description" content="Arif Prastiyo — DevOps Engineer and System Administrator for data streaming, caching and analytics platforms.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0e14%22/%3E%3Ctext x=%2214%22 y=%2246%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2238%22 fill=%22%23eef1f6%22%3EA%3C/text%3E%3Crect x=%2244%22 y=%2238%22 width=%228%22 height=%228%22 fill=%22%234c7dff%22/%3E%3C/svg%3E">
+<meta property="og:title" content="Arif Prastiyo — DevOps Engineer">
+<meta property="og:description" content="DevOps Engineer and System Administrator for Kafka, Redis and ClickHouse platforms on OpenShift and Kubernetes.">
+<meta property="og:image" content="https://ariifprastiyo.github.io/img/profile.png">
+<meta name="theme-color" content="#0b0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident engineer portfolio, layout modelled on the reference: floating pill nav, huge name, two-tone headings, list-style skills
+   IDEA an operations console at night: deep graphite ground, one cobalt signal colour, coral for the live path
+   PICTURE profile photo card in the hero; the platform transit map as the stack section
+   COLOUR graphite #0b0e14, ink #eef1f6, cobalt #4c7dff accent, coral #ff6f59 secondary; a light mode for daytime
+   TYPE Archivo 900 for the name, Space Grotesk for headings, Inter for text
+   LAYOUT name and photo side by side on a laptop; on a phone: name, photo, roles, buttons */
+:root{--bg:#0b0e14;--bg2:#10141c;--card:#131823;--line:#222a38;--ink:#eef1f6;--mute:#9099ab;--dim:#5f687a;--ac:#4c7dff;--ac2:#8fb0ff;--co:#ff6f59;--chip:#161c28}
+:root[data-mode=light]{--bg:#ffffff;--bg2:#f5f7fb;--card:#ffffff;--line:#e3e7ef;--ink:#0d1220;--mute:#556074;--dim:#8a93a5;--ac:#2f5fe8;--ac2:#2f5fe8;--co:#e8533c;--chip:#f3f5fa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 16%,transparent),transparent);pointer-events:none;z-index:-1}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.02;font-weight:700}
+h2 em{display:block;font-style:normal;color:var(--dim)}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:600;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.eyebrow::before{content:"";width:40px;height:2px;background:var(--ac)}
+.intro{color:var(--mute);font-size:17px;max-width:54ch;margin-top:18px}
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:6px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(14px);box-shadow:0 10px 30px #0004;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.nav a{position:relative;text-decoration:none;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;color:var(--mute);white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);outline:none}
+.nav a.act{color:var(--ink)}
+.nav a.act::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--ac)}
+.nav a.cv{border:1px solid color-mix(in srgb,var(--ac) 60%,transparent);color:var(--ink);margin-left:4px}
+.nav a.cv:hover{background:var(--ac);color:#fff}
+.tools{position:fixed;top:20px;right:max(2vw,12px);z-index:21;display:flex;flex-direction:column;gap:8px}
+.tools button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 12px Inter,sans-serif;cursor:pointer;display:grid;place-items:center}
+.tools button:hover{border-color:var(--ac)}
+.tools svg{width:18px;height:18px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* hero */
+.hero{padding-top:clamp(120px,14vw,170px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font:900 clamp(60px,9.2vw,128px)/.88 Archivo,sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+h1 i{color:var(--ac);font-style:normal}
+.roles{font:600 clamp(22px,2.6vw,32px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin-top:34px}
+.roles span{color:var(--ac2)}
+.lede{color:var(--mute);font-size:18px;max-width:58ch;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--mute);white-space:nowrap}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.solid:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.photo{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#1d2a4a,#0f1626 60%);width:100%;max-width:400px;justify-self:end;margin-top:8px}
+:root[data-mode=light] .photo{background:linear-gradient(160deg,#dfe7ff,#f2f5ff 60%)}
+.photo::before{content:"";position:absolute;width:78%;aspect-ratio:1;left:11%;bottom:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6f97ff,#2f5fe8 60%,#1c3bb0)}
+.photo img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none}
+.photo .tag{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,#0b0e14 72%,transparent);backdrop-filter:blur(10px);color:#fff;font-size:14px;border:1px solid #ffffff1f}
+.photo .tag b{font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.photo .tag span{display:flex;align-items:center;gap:8px;color:#c9d2e3;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px #34d39933;flex:none}
+.cue{display:inline-flex;align-items:center;gap:12px;margin-top:56px;font:600 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-decoration:none;min-height:44px}
+.cue i{width:22px;height:36px;border:2px solid currentColor;border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--ac);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* stack map */
+.stack{background:#0f1626;color:#eef1f6;border-block:1px solid var(--line)}
+:root[data-mode=light] .stack{background:#0f1a33}
+.stack .eyebrow{color:#9fb0d0}
+.stack h2 em{color:#6f7d99}
+.stack .intro{color:#aeb9cf}
+.fig{position:relative;height:340px;margin-top:48px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Inter,sans-serif}
+/* skills list */
+.rows{margin-top:56px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.25fr);gap:12px 32px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .n{font:600 13px Inter,sans-serif;letter-spacing:.15em;color:var(--dim);padding-top:8px}
+.row p{color:var(--mute);margin-top:10px;max-width:42ch}
+.row .chips{margin:4px 0 0}
+/* experience */
+.alt{background:var(--bg2)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:56px}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);margin-left:6px}
+.tl>li{position:relative;padding:0 0 40px 32px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-7px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg2);border:2px solid var(--dim)}
+.tl>li.now::before{background:var(--ac);border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 25%,transparent)}
+.when{font-size:13px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.tl h3{font-size:22px;margin-top:4px}
+.org{color:var(--mute);margin:2px 0 10px}
+.tl ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.tl ul li{margin:6px 0}
+.tl ul li::marker{color:var(--ac)}
+.sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.sub b{font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.edu{position:sticky;top:110px}
+.edu .yrs{font-size:13px;letter-spacing:.08em;color:var(--dim)}
+.edu .deg{font:600 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+.edu h3{margin-top:6px}
+.edu .uni{color:var(--ac2);font-weight:500;margin-top:4px}
+.edu .gpa{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.edu .box{border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:16px;padding:12px 18px}
+.edu .box small{display:block;font-size:11px;letter-spacing:.18em;color:var(--ac2);text-transform:uppercase}
+.edu .box b{font:700 26px "Space Grotesk",sans-serif}
+.edu .trbtn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 18px;border-radius:16px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.edu .trbtn:hover{border-color:var(--ac)}
+.edu .trbtn i{width:22px;height:22px;border-radius:6px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.thesis{margin-top:20px;color:var(--mute);font-size:15px}
+.thesis b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* certificates */
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.galnav{display:flex;gap:8px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.galnav button:hover{border-color:var(--ac)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:48px;scrollbar-width:thin}
+.gal figure{flex:none;scroll-snap-align:start;margin:0;width:min(78vw,300px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.gal figure:hover{border-color:var(--ac);transform:translateY(-4px)}
+.gal figure.wide{width:min(86vw,430px)}
+.gal .pic{height:250px;display:grid;place-items:center;border-radius:14px;background:#fff;overflow:hidden}
+.gal .pic img{max-height:230px;width:auto}
+.gal .wide .pic img{max-height:250px;width:100%;object-fit:contain}
+.gal figcaption{margin-top:14px;font-size:14px;color:var(--mute);padding:0 4px}
+.gal figcaption b{display:block;color:var(--ink);font:600 17px "Space Grotesk",sans-serif}
+.gal figcaption a{color:var(--ac2);font-weight:600}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px;margin-top:28px}
+.cert{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cert .yr{font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2);min-width:5em;padding-top:3px}
+.cert h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.cert p{font-size:14px;color:var(--mute)}
+/* projects */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.tab{font:500 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab span{font-size:12px;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;background:var(--line);color:var(--ink)}
+.tab[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 16%,transparent);border-color:var(--ac);color:var(--ink)}
+.tab[aria-pressed=true] span{background:var(--ac);color:#fff}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:28px}
+.proj{position:relative;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s}
+.proj::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 22%,transparent),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover{border-color:color-mix(in srgb,var(--ac) 60%,var(--line));transform:translateY(-4px)}
+.proj:hover::after{opacity:1}
+.proj .top{display:flex;align-items:center;gap:12px;font:600 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.proj .top b{width:24px;height:2px;background:var(--ac)}
+.proj .top .cat{color:var(--ac2)}
+.proj h3{font-size:22px;margin:16px 0 4px}
+.proj .ctx{font-size:14px;color:var(--ac2);margin-bottom:12px}
+.proj .desc{font-size:15px;color:var(--mute)}
+.proj .chips{margin-top:16px}
+.proj .foot{margin-top:auto;padding-top:20px}
+.proj .repo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.proj .repo:hover{background:var(--ac);color:#fff}
+.proj .nda{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.proj .nda::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dim)}
+/* contact */
+.contact h2{font-size:clamp(56px,9vw,120px);line-height:.92}
+.contact h2 em{background:linear-gradient(90deg,var(--dim),var(--ac) 70%,var(--co));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mail{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .2s}
+.mail:hover{border-color:var(--ac)}
+.mail small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.mail b{display:block;font:600 clamp(22px,3.6vw,40px) "Space Grotesk",sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px}
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.soc{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .2s}
+.soc:hover{border-color:var(--ac)}
+.soc .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.soc .ic svg{width:20px;height:20px;fill:var(--ink)}
+.soc b{display:block;font-weight:600}
+.soc span{font-size:14px;color:var(--mute)}
+.soc .arrow{margin-left:auto;width:40px;height:40px}
+.callout{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px;padding:32px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--card),color-mix(in srgb,var(--ac) 14%,var(--card)))}
+.callout small{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.callout h3{margin-top:8px}
+.callout h3 span{color:var(--ac2)}
+.callout p{color:var(--mute);font-size:15px;margin-top:4px}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* motion */
+.loader{position:fixed;inset:0;z-index:100;background:#0b0e14;color:#fff;display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.loader.out{transform:translateY(-100%)}
+.loader .nm{font:900 clamp(56px,11vw,120px)/1 Archivo,sans-serif;letter-spacing:-.04em;overflow:hidden;text-align:center}
+.loader .nm span{display:inline-block;transform:translateY(110%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.loader .nm i{color:#4c7dff;font-style:normal}
+.loader .ct{margin-top:20px;display:flex;gap:14px;justify-content:center;align-items:center;font:600 12px Inter,sans-serif;letter-spacing:.22em;color:#9099ab}
+.loader .ln{width:180px;height:2px;background:#ffffff1f;overflow:hidden}
+.loader .ln b{display:block;height:100%;width:0;background:#4c7dff}
+@keyframes up{to{transform:none}}
+.js .rv{opacity:0;transform:translateY(30px)}
+.js.go .rv{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js.go .rv.d1{transition-delay:.08s}.js.go .rv.d2{transition-delay:.16s}.js.go .rv.d3{transition-delay:.24s}.js.go .rv.d4{transition-delay:.32s}.js.go .rv.d5{transition-delay:.4s}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.on{opacity:1;transform:none}
+@media (max-width:680px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start;max-width:340px;margin-top:0}}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.edu{position:static}.row{grid-template-columns:minmax(0,1fr)}.row .n{padding-top:0}}
+@media (max-width:640px){.nav{top:10px;left:12px;right:12px;transform:none;max-width:none}.nav a{padding:8px 9px;font-size:13px}.nav a[href="#home"]{display:none}.tools{top:auto;bottom:16px;flex-direction:row}.socials{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.fig{height:560px}.hero{padding-top:100px}.mail{padding:20px}.callout{padding:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loader{display:none}.js .rv,.js .reveal{opacity:1;transform:none;transition:none}.cue i::after{animation:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');try{const m=localStorage.getItem('mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<nav class="nav" aria-label="Main">
+  <a href="#home" data-i="nHome">Home</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#certificates" data-i="nCert">Certificates</a><a href="#projects" data-i="nProj">Projects</a><a href="#contact" data-i="nContact">Contact</a><a class="cv" href="cv.html">CV</a>
+</nav>
+<div class="tools">
+  <button type="button" id="mode" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</div>
+
+<header class="band hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv" data-i="hello">Hello, I'm</div>
+      <h1 class="rv d1">Arif<br>Prastiyo<i>.</i></h1>
+      <p class="roles rv d2">DevOps Engineer <span>×</span> System Administrator <span>×</span> Data Platform Engineer</p>
+      <p class="lede rv d3" data-i="lede">I build and run the platforms data moves through — Confluent Kafka, Redis Enterprise and ClickHouse on OpenShift and Kubernetes — and automate them end to end with Git, Jenkins and Ansible.</p>
+      <ul class="chips rv d3"><li>Confluent Kafka</li><li>Redis Enterprise</li><li>ClickHouse</li><li>OpenShift</li><li>Kubernetes</li><li>Jenkins</li></ul>
+      <div class="cta rv d4">
+        <a class="btn solid" href="#projects"><span data-i="ctaP">View Projects</span> →</a>
+        <a class="btn" href="CV_Arif_Prastiyo.pdf" download><span data-i="ctaCV">Download CV</span> ↓</a>
+      </div>
+      <a class="cue rv d5" href="#stack"><i></i><span data-i="cue">Scroll to explore</span></a>
+    </div>
+    <div class="photo rv d2">
+      <img src="img/profile.png" alt="Arif Prastiyo, arms crossed, wearing a dark shirt" width="640" height="915">
+      <div class="tag"><b data-i="based">Based in Jakarta</b><span><i class="dot"></i><span data-i="avail">Available for work</span></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band stack" id="stack">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="eStack">Stack</div>
+      <h2><span data-i="hStack1">The platforms</span> <em data-i="hStack2">I keep running.</em></h2>
+      <p class="intro" data-i="pStack">Data comes in from core systems, streams through Kafka, lands in ClickHouse for analytics and Redis for applications — all on container platforms I install and automate.</p>
+    </div>
+    <div class="fig reveal" role="img" aria-label="Map: data sources flow through Confluent Kafka and Kafka Connect into ClickHouse and dashboards, with a branch to Redis Enterprise for applications, running on OpenShift and Kubernetes and delivered through Git, Jenkins and Ansible."><svg id="mapsvg"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="eSkills">Skills</div>
+      <h2><span data-i="hSk1">Tools I use to keep</span> <em data-i="hSk2">data platforms reliable.</em></h2>
+      <p class="intro" data-i="pSkills">From cluster design and installation to security, monitoring and the runbooks teams rely on at 2 a.m.</p>
+    </div>
+    <div class="rows" id="skillrows"></div>
+  </div>
+</section>
+
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="eExp">Experience &amp; Education</div>
+      <h2><span data-i="hEx1">Where I've worked</span> <em data-i="hEx2">and what shaped me.</em></h2>
+    </div>
+    <div class="two">
+      <ol class="tl reveal">
+        <li class="now">
+          <span class="when">Jun 2024 – Present</span>
+          <h3>DevOps Engineer</h3>
+          <p class="org">PT All Data International · Jakarta · Hybrid</p>
+          <ul>
+            <li>Deployed Confluent Platform 8.2.1 across DEV, UAT and PROD for a multinational private bank with cp-ansible, RBAC, LDAP/Kerberos and HA/failover testing.</li>
+            <li>Operated Redis Enterprise 8.0 for a Tier-1 national bank: Active-Active (CRDB) migration, license renewal, backup/restore, Prometheus &amp; Grafana monitoring.</li>
+            <li>Supported a state-owned transportation enterprise moving ClickHouse OSS to ClickHouse Cloud: RBAC, SAML SSO/MFA, dbt on AWS EC2, GitLab CI/CD.</li>
+            <li>Installed Red Hat OpenShift 4.20 and validated Confluent Private Cloud Gateway failover on OpenShift and Rancher Kubernetes.</li>
+            <li>Authored SOPs, MOPs and evidence documents for every go-live.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Sep 2023 – Jun 2024</span>
+          <h3>Asia Sistem</h3>
+          <p class="org">Contract · South Jakarta</p>
+          <div class="sub"><b>Project Manager</b> <span class="when">· Apr – Jun 2024</span><p class="org">Led hardware infrastructure projects: SAN/NAS/DAS storage and rack, blade and hyper-converged server deployments.</p></div>
+          <div class="sub"><b>DevOps Engineer</b> <span class="when">· Dec 2023 – Jun 2024</span><p class="org">Designed CI/CD processes with development teams; automated provisioning with Ansible and Terraform.</p></div>
+          <div class="sub"><b>IT Support, Pure Storage</b> <span class="when">· Sep – Nov 2023</span><p class="org">Health monitoring and tracking of Pure Storage arrays on site at a national bank.</p></div>
+        </li>
+        <li>
+          <span class="when">Dec 2016 – Apr 2023</span>
+          <h3>Adyatma Adi Osada</h3>
+          <p class="org">Full-time · West Jakarta</p>
+          <div class="sub"><b>IT Support Engineer</b> <span class="when">· Apr 2019 – Apr 2023</span><p class="org">Maintained databases, network (MikroTik) and system security; IT support for all staff.</p></div>
+          <div class="sub"><b>General Affairs</b> <span class="when">· Dec 2016 – Apr 2019</span><p class="org">Managed office facilities, assets and maintenance schedules.</p></div>
+        </li>
+      </ol>
+      <aside class="card edu reveal">
+        <div class="yrs">2020 — 2023</div>
+        <div class="deg" data-i="deg">Bachelor's degree</div>
+        <h3>Bachelor of Computer Science</h3>
+        <div class="uni">BINUS University · Computer Science</div>
+        <div class="gpa">
+          <div class="box"><small>GPA / IPK</small><b>3.59 / 4.00</b></div>
+          <a class="trbtn" href="img/transcript.jpg"><i>↗</i><span data-i="trn">View academic transcript</span></a>
+        </div>
+        <ul class="chips"><li>Data Warehouse · A</li><li>Data Mining · A</li><li>Database Design · A</li><li>Web Programming · A</li><li>146 SCU</li><li>High Merit</li></ul>
+        <p class="thesis"><b data-i="thesis">Thesis</b>Web-based customer reporting system built with the Laravel framework for PT FSO Ericsson</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="certificates">
+  <div class="wrap">
+    <div class="ghead reveal">
+      <div>
+        <div class="eyebrow" data-i="eCert">Certificates</div>
+        <h2><span data-i="hC1">Learning, backed by</span> <em data-i="hC2">recognized credentials.</em></h2>
+      </div>
+      <div class="galnav"><button type="button" id="gprev" aria-label="Previous certificate">←</button><button type="button" id="gnext" aria-label="Next certificate">→</button></div>
+    </div>
+    <div class="gal reveal" id="gal">
+      <figure class="wide"><div class="pic"><img src="img/cert-confluent-dsef.jpg" alt="Confluent Data Streaming Engineer Foundations certificate"></div><figcaption><b>Data Streaming Engineer Foundations</b>Confluent · May 2026</figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-redis-aso.jpg" alt="Redis Associate Software Operator certificate"></div><figcaption><b>Redis Associate Software Operator</b>Redis · Feb 2026</figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-redis-deploy.jpg" alt="Redis Deployment Engineer exam certificate"></div><figcaption><b>Redis Deployment Engineer</b>Redis · Mar 2026 · <a href="https://flockjay.com/certificate/au4afmykflf73w">Verify ↗</a></figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-clickhouse.jpg" alt="ClickHouse Certified Developer certificate"></div><figcaption><b>ClickHouse Certified Developer</b>ClickHouse · Jul 2025</figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-dataiku-dev.jpg" alt="Dataiku Developer certificate"></div><figcaption><b>Dataiku Developer</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/9acjg2sqmx6a">Verify ↗</a></figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-dataiku-core.jpg" alt="Dataiku Core Designer certificate"></div><figcaption><b>Core Designer Certificate</b>Dataiku · Mar 2026 · <a href="https://verify.skilljar.com/c/r8qgemhg7sek">Verify ↗</a></figcaption></figure>
+      <figure class="wide"><div class="pic"><img src="img/cert-dumbways.jpg" alt="DumbWays DevOps Bootcamp Batch 17 graduation certificate"></div><figcaption><b>DevOps Bootcamp · Batch #17</b>DumbWays Indonesia</figcaption></figure>
+    </div>
+    </div>
+    <div class="certs reveal" id="certs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="eProj">Portfolio projects</div>
+      <h2><span data-i="hP1">Things I've built</span> <em data-i="hP2">and kept running.</em></h2>
+      <p class="intro" data-i="pProj">Client work is described by industry only. Lab and reference builds link to their public repositories.</p>
+    </div>
+    <div class="tabs" role="toolbar" aria-label="Filter projects" id="tabs"></div>
+    <div class="projects" id="plist"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="eCon">Contact</div>
+      <h2>Let's <em>connect.</em></h2>
+      <p class="intro" data-i="pCon">Have a platform to build, secure or keep running — or a role in DevOps, platform or system administration? My inbox is always open.</p>
+    </div>
+    <a class="mail reveal" href="mailto:ariif.prastiyo@gmail.com"><div><small>Email</small><b>ariif.prastiyo@gmail.com</b></div><span class="arrow">↗</span></a>
+    <div class="socials reveal">
+      <a class="soc" href="https://www.linkedin.com/in/arif-prastiyo/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></span><div><b>LinkedIn</b><span>in/arif-prastiyo</span></div><span class="arrow">↗</span></a>
+      <a class="soc" href="https://github.com/Ariifprastiyo"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><div><b>GitHub</b><span>@Ariifprastiyo</span></div><span class="arrow">↗</span></a>
+    </div>
+    <div class="callout reveal">
+      <div><small><i class="dot"></i><span data-i="open">Open to opportunities</span></small><h3><span data-i="cl1">Let's build something</span> <span data-i="cl2">reliable.</span></h3><p data-i="cl3">Always interested in platform engineering, data infrastructure and automation.</p></div>
+      <a class="btn solid" href="mailto:ariif.prastiyo@gmail.com"><span data-i="git">Get in touch</span> →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>06 — Contact</span><span>● Arif Prastiyo © 2026</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang='en';
+const skills=[
+ {t:'Data Streaming',ti:'Data Streaming',d:'Confluent Platform and Apache Kafka in KRaft mode: install, security, Cluster Linking, CPC Gateway, upgrades and failover tests.',di:'Confluent Platform dan Apache Kafka mode KRaft: instalasi, keamanan, Cluster Linking, CPC Gateway, upgrade, dan uji failover.',g:['Confluent Platform','Apache Kafka','ksqlDB','Kafka Connect','Schema Registry','Cluster Linking']},
+ {t:'Data Stores',ti:'Penyimpanan Data',d:'Redis Enterprise Active-Active clusters and ClickHouse, self-managed and Cloud, with RBAC, SSO and backups.',di:'Cluster Redis Enterprise Active-Active dan ClickHouse, self-managed maupun Cloud, lengkap dengan RBAC, SSO, dan backup.',g:['Redis Enterprise','ClickHouse','ClickHouse Cloud','dbt','PostgreSQL','RediSearch']},
+ {t:'Container Platforms',ti:'Platform Kontainer',d:'Red Hat OpenShift and Rancher Kubernetes: cluster installs, operators, Helm, Routes and Ingress, troubleshooting.',di:'Red Hat OpenShift dan Kubernetes Rancher: instalasi cluster, operator, Helm, Route dan Ingress, troubleshooting.',g:['OpenShift','Kubernetes','Rancher','Helm','Docker','CFK Operator']},
+ {t:'Automation & Operations',ti:'Otomasi & Operasional',d:'Git and Jenkins pipelines, Ansible playbooks, Linux administration, Prometheus and Grafana observability.',di:'Pipeline Git dan Jenkins, playbook Ansible, administrasi Linux, observability dengan Prometheus dan Grafana.',g:['Jenkins','GitLab CI','Ansible','Terraform','RHEL / Rocky','Prometheus','Grafana']}
+];
+const drawSkills=()=>{document.getElementById('skillrows').innerHTML=skills.map((s,i)=>`<div class="row reveal"><span class="n">0${i+1}</span><div><h3>${esc(lang==='id'?s.ti:s.t)}</h3><p>${esc(lang==='id'?s.di:s.d)}</p></div><ul class="chips">${s.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')};
+drawSkills();
+
+const gh='https://github.com/Ariifprastiyo/';
+const projects=[
+ {c:'Kafka',t:'Confluent Platform 8.2.1 multi-environment rollout',x:'Multinational private bank · 2026',d:'KRaft-based Confluent Platform for DEV, UAT and PROD via cp-ansible, with RBAC, LDAP/Kerberos, Control Center Next-Gen and Grafana; functional, performance and HA/failover testing for go-live.',g:['cp-ansible','RBAC','LDAP','Kerberos']},
+ {c:'Kafka',t:'Kafka multi-region migration & SIT',x:'Tier-1 national bank · 2026',d:'Supported migration to a multi-region Kafka cluster and ran system integration testing across data centers.',g:['Kafka','Multi-region','SIT']},
+ {c:'Kafka',t:'Zero-downtime TLS renewal',x:'Digital bank · Oct 2025',d:'Renewed keystores and truststores across an air-gapped Confluent Platform cluster with rolling restarts and no client downtime.',g:['TLS','Keystores','Rolling restart']},
+ {c:'Platform',t:'CPC Gateway failover on OpenShift',x:'Internal lab / banking PoC · Nov 2026',d:'Installed OpenShift 4.20 with Secure Boot, deployed CFK 3.3 and Confluent Private Cloud Gateway 1.3 with SNI routing on port 443 through Route passthrough, and verified DEV→UAT failover end to end.',g:['OpenShift','CFK','Gateway','SNI']},
+ {c:'Redis',t:'Redis Enterprise Active-Active & license renewal',x:'Tier-1 national bank · 2026',d:'Installed Redis Enterprise 8.0 with RIOT-X, migrated ReplicaOf databases to Active-Active (CRDB), renewed licenses online and validated firewall, backup and restore.',g:['CRDB','RIOT-X','Prometheus','Grafana']},
+ {c:'ClickHouse',t:'ClickHouse Cloud migration, RBAC & CI/CD',x:'State-owned transportation enterprise · Sep–Nov 2026',d:'Designed console and database RBAC, implemented SAML SSO with MFA (Entra ID), deployed dbt on AWS EC2 and built GitLab CI/CD for Sling validation and Cronicle jobs.',g:['ClickHouse Cloud','SAML SSO','dbt','GitLab CI']},
+ {c:'ClickHouse',t:'Real-time banking analytics PoC',x:'Banking prospect · PoC',d:'Change data capture from a core database with Debezium into Kafka and ClickHouse for near-real-time dashboards.',g:['Debezium','Kafka','ClickHouse']},
+ {c:'ClickHouse',t:'Health-sector data pipeline PoC',x:'Government ministry · PoC',d:'Orchestrated ingestion and modelling with Airflow, ClickHouse, dbt and PostgreSQL.',g:['Airflow','ClickHouse','dbt']},
+ {c:'Kafka',t:'cp-ansible deployment template',x:'Public reference build',d:'Inventory and variables for Confluent Platform 8.x in KRaft mode: TLS, SASL/SCRAM, optional RBAC with LDAP and air-gapped installs.',g:['Ansible','Confluent'],r:'ansible-cp'},
+ {c:'Kafka',t:'Cluster Linking & Schema Linking',x:'Public reference build',d:'Replicating topics and schemas between Confluent clusters for migration and disaster recovery.',g:['Cluster Linking','Schema Linking'],r:'cluster-linking'},
+ {c:'ClickHouse',t:'ClickHouse cluster with Keeper',x:'Public reference build',d:'Self-managed ClickHouse with one shard, two replicas and a three-node ClickHouse Keeper ensemble.',g:['ClickHouse','Keeper'],r:'Clickhouse-Cluster'},
+ {c:'Platform',t:'ClickHouse on Kubernetes',x:'Public reference build',d:'Altinity operator deployment with ZooKeeper and a 2 × 2 sharded, replicated cluster.',g:['Kubernetes','Operator'],r:'Clickhouse-AllData'},
+ {c:'Redis',t:'Redis Enterprise lab solutions',x:'Public reference build',d:'Replication checks, RBAC through the REST API and a semantic router on RediSearch.',g:['Python','REST API','RediSearch'],r:'redis-lab-solutions'},
+ {c:'Platform',t:'Critical incident runbooks',x:'Public reference build',d:'On-call runbooks for Kafka, Redis Enterprise, ClickHouse and OpenShift.',g:['SRE','Runbooks'],r:'Critical-SOP'}
+];
+const cats=['All','Kafka','Redis','ClickHouse','Platform'];
+let cur='All';
+const tabs=document.getElementById('tabs'),plist=document.getElementById('plist');
+const drawTabs=()=>{tabs.innerHTML=cats.map(c=>{const n=c==='All'?projects.length:projects.filter(p=>p.c===c).length;const lb=c==='All'?(lang==='id'?'Semua proyek':'All projects'):c;return `<button class="tab" type="button" data-c="${c}" aria-pressed="${c===cur}">${lb}<span>${n}</span></button>`}).join('')};
+const drawProjects=()=>{plist.innerHTML=projects.map((p,i)=>({...p,n:String(i+1).padStart(2,'0')})).filter(p=>cur==='All'||p.c===cur).map(p=>`<article class="card proj reveal"><div class="top"><span>${p.n}</span><b></b><span class="cat">${esc(p.c)}</span></div><h3>${esc(p.t)}</h3><p class="ctx">${esc(p.x)}</p><p class="desc">${esc(p.d)}</p><ul class="chips">${p.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="foot">${p.r?`<a class="repo" href="${gh}${esc(p.r)}">${lang==='id'?'Lihat di GitHub':'View on GitHub'} ↗</a>`:`<span class="nda">${lang==='id'?'Proyek klien · detail di bawah NDA':'Client work · details under NDA'}</span>`}</div></article>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.c;drawTabs();drawProjects();watch();tabs.querySelector(`[data-c="${cur}"]`).focus()});
+drawTabs();drawProjects();
+
+const certs=[
+ ['Course','Apache Kafka Administrator by Confluent','Confluent'],
+ ['Course','ClickHouse Developer On-demand','ClickHouse'],
+ ['Course','BigQuery to ClickHouse Workshop','ClickHouse'],
+ ['Course','Operations and Performance Management Professional','Pure Storage'],
+ ['Course','Belajar Dasar-Dasar DevOps','Dicoding Indonesia']
+];
+const drawCerts=()=>{document.getElementById('certs').innerHTML=certs.map(c=>`<div class="cert"><span class="yr">${lang==='id'?'Kursus':'Course'}</span><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('')};
+drawCerts();
+
+const gal=document.getElementById('gal');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=d=>gal.scrollBy({left:d*(gal.querySelector('figure').offsetWidth+18),behavior:still?'auto':'smooth'});
+document.getElementById('gprev').addEventListener('click',()=>step(-1));
+document.getElementById('gnext').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.setAttribute('aria-label','Certificate gallery');
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const svg=document.getElementById('mapsvg');
+const st=[
+ ['Sources','Core DBs · CDC'],
+ ['Kafka','Confluent Platform'],
+ ['Connect','ksqlDB · Gateway'],
+ ['ClickHouse','OSS · Cloud · dbt'],
+ ['Dashboards','Grafana · BI']
+];
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const v=W<560;let o='',main,br,pts,rp;
+ if(!v){
+  const m=Math.max(70,W*.08),y=H*.36,gap=(W-2*m)/(st.length-1);
+  pts=st.map((s,i)=>[m+i*gap,y]);
+  rp=[pts[2][0],H*.66];
+  main=`M${pts[0][0]},${y}H${pts[4][0]}`;
+  const jx=pts[1][0]+gap*.42;br=`M${jx},${y}V${rp[1]-28}Q${jx},${rp[1]} ${jx+28},${rp[1]}H${rp[0]}`;
+ }else{
+  const top=56,bot=H-150,gap=(bot-top)/(st.length-1),x=W*.42;
+  pts=st.map((s,i)=>[x,top+i*gap]);
+  rp=[W*.78,pts[2][1]+gap*.4];
+  main=`M${x},${pts[0][1]}V${pts[4][1]}`;
+  const jy=pts[1][1]+gap*.4;br=`M${x},${jy}H${rp[0]-28}Q${rp[0]},${jy} ${rp[0]},${jy+28}V${rp[1]}`;
+ }
+ const zy=v?H-110:H*.82,zh=v?44:38;
+ o+=`<rect x="1" y="${zy}" width="${W-2}" height="${zh}" rx="10" fill="#ffffff0d" stroke="#ffffff26"/>`;
+ o+=`<text x="${W/2}" y="${zy+zh/2+5}" text-anchor="middle" fill="#aeb9cf" font-size="14">${v?'OpenShift · Kubernetes (Rancher)':'Running on Red Hat OpenShift · Kubernetes (Rancher) · RHEL / Rocky Linux'}</text>`;
+ const cy=v?H-48:H*.08;
+ o+=`<text x="${v?W/2:pts[0][0]-20}" y="${cy+5}" ${v?'text-anchor="middle"':''} fill="#8fb0ff" font-size="14" font-weight="600">${v?'Delivered by Git · Jenkins · Ansible':'Delivered by Git · Jenkins · Ansible pipelines'}</text>`;
+ o+=`<path d="${br}" fill="none" stroke="#ff6f59" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;
+ o+=`<path id="mainline" d="${main}" fill="none" stroke="#f2f1ee" stroke-width="12" stroke-linecap="round"/>`;
+ const node=(x,y,big,ring)=>`<circle cx="${x}" cy="${y}" r="${big?17:13}" fill="#0f1626" stroke="${ring}" stroke-width="5"/>${big?`<circle cx="${x}" cy="${y}" r="6" fill="${ring}"/>`:''}`;
+ st.forEach((s,i)=>{
+  const [x,y]=pts[i],big=i===1;
+  o+=node(x,y,big,'#f2f1ee');
+  if(!v){
+   o+=`<text x="${x}" y="${y-32}" text-anchor="middle" fill="#fff" font-size="${W<820?15:17}" font-weight="700">${s[0]}</text>`;
+   if(W>=700)o+=`<text x="${x}" y="${y+42}" text-anchor="middle" fill="#aeb9cf" font-size="14">${s[1]}</text>`;
+  }else{
+   o+=`<text x="${x-30}" y="${y+5}" text-anchor="end" fill="#fff" font-size="15" font-weight="700">${s[0]}</text>`;
+  }
+ });
+ o+=node(rp[0],rp[1],false,'#ff6f59');
+ if(!v){
+  o+=`<text x="${rp[0]+26}" y="${rp[1]-4}" fill="#fff" font-size="17" font-weight="700">Redis Enterprise</text>`;
+  o+=`<text x="${rp[0]+26}" y="${rp[1]+16}" fill="#aeb9cf" font-size="14">Active-Active cache for apps</text>`;
+ }else{
+  o+=`<text x="${rp[0]}" y="${rp[1]+34}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Redis</text>`;
+ }
+ if(!still)o+=`<circle r="8" fill="#ff6f59" stroke="#fff" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="${main}"/></circle><circle r="6" fill="#fff"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="${br}"/></circle>`;
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const T={"nHome": ["Home", "Beranda"], "nSkills": ["Skills", "Keahlian"], "nExp": ["Experience", "Pengalaman"], "nCert": ["Certificates", "Sertifikat"], "nProj": ["Projects", "Proyek"], "nContact": ["Contact", "Kontak"], "hello": ["Hello, I'm", "Halo, saya"], "lede": ["I build and run the platforms data moves through — Confluent Kafka, Redis Enterprise and ClickHouse on OpenShift and Kubernetes — and automate them end to end with Git, Jenkins and Ansible.", "Saya membangun dan mengelola platform tempat data mengalir — Confluent Kafka, Redis Enterprise, dan ClickHouse di OpenShift dan Kubernetes — serta mengotomasinya dari awal sampai akhir dengan Git, Jenkins, dan Ansible."], "ctaP": ["View Projects", "Lihat Proyek"], "ctaCV": ["Download CV", "Unduh CV"], "cue": ["Scroll to explore", "Gulir untuk menjelajah"], "based": ["Based in Jakarta", "Berbasis di Jakarta"], "avail": ["Available for work", "Siap bekerja"], "eStack": ["Stack", "Stack"], "hStack1": ["The platforms", "Platform yang"], "hStack2": ["I keep running.", "saya kelola."], "pStack": ["Data comes in from core systems, streams through Kafka, lands in ClickHouse for analytics and Redis for applications — all on container platforms I install and automate.", "Data masuk dari sistem inti, mengalir lewat Kafka, lalu ke ClickHouse untuk analitik dan Redis untuk aplikasi — semuanya di platform kontainer yang saya pasang dan otomasi."], "eSkills": ["Skills", "Keahlian"], "hSk1": ["Tools I use to keep", "Tools yang menjaga"], "hSk2": ["data platforms reliable.", "platform data tetap andal."], "pSkills": ["From cluster design and installation to security, monitoring and the runbooks teams rely on at 2 a.m.", "Dari desain dan instalasi cluster sampai keamanan, monitoring, dan runbook yang diandalkan tim saat insiden."], "eExp": ["Experience & Education", "Pengalaman & Pendidikan"], "hEx1": ["Where I've worked", "Tempat saya bekerja"], "hEx2": ["and what shaped me.", "dan yang membentuk saya."], "deg": ["Bachelor's degree", "Sarjana"], "trn": ["View academic transcript", "Lihat transkrip nilai"], "thesis": ["Thesis", "Skripsi"], "eCert": ["Certificates", "Sertifikat"], "hC1": ["Learning, backed by", "Belajar, dibuktikan dengan"], "hC2": ["recognized credentials.", "sertifikasi resmi."], "eProj": ["Portfolio projects", "Proyek portofolio"], "hP1": ["Things I've built", "Yang sudah saya bangun"], "hP2": ["and kept running.", "dan jalankan."], "pProj": ["Client work is described by industry only. Lab and reference builds link to their public repositories.", "Proyek klien hanya disebut jenis industrinya. Proyek lab dan referensi menautkan ke repositori publiknya."], "eCon": ["Contact", "Kontak"], "pCon": ["Have a platform to build, secure or keep running — or a role in DevOps, platform or system administration? My inbox is always open.", "Punya platform untuk dibangun, diamankan, atau dijaga tetap berjalan — atau posisi DevOps, platform, atau system administrator? Inbox saya selalu terbuka."], "open": ["Open to opportunities", "Terbuka untuk peluang"], "cl1": ["Let's build something", "Mari bangun sesuatu yang"], "cl2": ["reliable.", "andal."], "cl3": ["Always interested in platform engineering, data infrastructure and automation.", "Selalu tertarik pada platform engineering, infrastruktur data, dan otomasi."], "git": ["Get in touch", "Hubungi saya"]};
+const lb=document.getElementById('lang');
+const setLang=l=>{lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=T[e.dataset.i];if(v)e.textContent=v[l==='id'?1:0]});drawSkills();drawTabs();drawProjects();drawCerts();watch();try{localStorage.setItem('lang',l)}catch(e){}};
+
+document.getElementById('mode').addEventListener('click',()=>{const r=document.documentElement;const m=r.dataset.mode==='light'?'dark':'light';r.dataset.mode=m;try{localStorage.setItem('mode',m)}catch(e){}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+function watch(){document.querySelectorAll('.reveal:not(.on)').forEach(el=>io.observe(el))}
+watch();
+
+
+const links=[...document.querySelectorAll('.nav a[href^="#"]')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)) }}),{rootMargin:'-45% 0px -50% 0px'});
+['home','stack','skills','experience','certificates','projects','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+
+const start=()=>document.documentElement.classList.add('go');
+if(still){start()}else{
+ const L=document.createElement('div');L.className='loader';L.setAttribute('aria-hidden','true');
+ L.innerHTML='<div><div class="nm"><span>ARIF<i>.</i></span></div><div class="ct"><span>LOADING</span><span class="ln"><b></b></span><span class="pc">0%</span></div></div>';
+ document.body.appendChild(L);
+ const bar=L.querySelector('.ln b'),pc=L.querySelector('.pc');let t0=null;
+ const tick=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/1200);bar.style.width=(k*100)+'%';pc.textContent=Math.round(k*100)+'%';if(k<1)requestAnimationFrame(tick);else{L.classList.add('out');setTimeout(start,280);setTimeout(()=>L.remove(),1000)}};
+ requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
